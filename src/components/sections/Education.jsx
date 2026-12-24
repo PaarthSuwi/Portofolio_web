@@ -17,10 +17,10 @@ const achievements = [
 ];
 
 const certs = [
-  { name: 'Autodesk Fusion 360', issuer: 'Autodesk' },
+  { name: 'Fusion 360', issuer: 'Udemy' },
   { name: 'SolidWorks CSWA', issuer: 'Dassault Systems' },
-  { name: 'Figma UI/UX Design', issuer: 'Figma' },
-  { name: 'DSA in C/C++', issuer: 'Coding Ninjas' },
+  { name: 'Figma UI/UX Design', issuer: 'Udemy' },
+  { name: 'DSA in C/C++', issuer: 'Udemy' },
 ];
 
 export default function Education() {
@@ -48,7 +48,7 @@ export default function Education() {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
               <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#484F58', padding: '0.15rem 0.5rem', background: '#0D1117', border: '1px solid #21262D', borderRadius: '3px' }}>2022 — 2026</span>
-              <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.72rem', color: '#3FB950' }}>In Progress</span>
+              <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.72rem', color: '#3FB950' }}>Graduated</span>
             </div>
             <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '1.1rem', fontWeight: 700, color: '#E6EDF3', marginBottom: '0.3rem' }}>
               B.Tech Robotics &amp; Automation Engineering
@@ -58,7 +58,7 @@ export default function Education() {
             </p>
             <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.82rem', color: '#8B949E', lineHeight: 1.6 }}>
               Specializing in robotics systems, automation engineering, computer vision, and intelligent control systems.
-              Active member of Formula Student team and robotics lab.
+              Former captain of the Formula Student team.
             </p>
           </div>
 
