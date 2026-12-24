@@ -13,12 +13,39 @@ function useInView(threshold = 0.1) {
 
 const projects = [
   {
-    title: 'Gesture-Controlled Robotic Arm',
-    desc: 'Real-time hand gesture recognition system using MediaPipe to control a 6-DOF robotic arm. Achieves sub-100ms latency for responsive teleoperation.',
-    tags: ['Python', 'MediaPipe', 'ROS2', 'OpenCV', 'Kinematics'],
+    title: 'Hand-Gesture Robot Control',
+    desc: 'Wave your hand and the robot follows. A ROS2 system that tracks hand and finger positions from a live webcam with MediaPipe and OpenCV, converts them into joint angles, and moves a Dobot Magician arm in RViz simulation in real time.',
+    tags: ['Python', 'ROS2', 'MediaPipe', 'OpenCV', 'RViz'],
     category: 'Robotics',
     accent: '#4FD1FF',
-    year: '2024',
+    year: '2025',
+    code: 'https://github.com/PaarthSuwi/gesture-controlled-dobot-arm',
+    demo: 'https://www.youtube.com/watch?v=NFzSP2X7WyM',
+  },
+  {
+    title: 'Self-Updating Job Tracker',
+    desc: 'Scans Gmail every 30 minutes, spots applied, interview and rejection emails, saves them to Google Sheets and shows everything on a Streamlit dashboard. Applications with no reply after 21 days are marked as ghosted.',
+    tags: ['Python', 'Gmail API', 'Google Sheets API', 'Streamlit'],
+    category: 'Automation',
+    accent: '#B392F0',
+    year: '2026',
+    code: 'https://github.com/PaarthSuwi/job-application-tracker',
+  },
+  {
+    title: 'Edge AI Vision on Jetson Nano',
+    desc: 'YOLOv8 object detection running on an NVIDIA Jetson Nano, with TensorRT to speed up inference on the device instead of the cloud.',
+    tags: ['Python', 'YOLOv8', 'TensorRT', 'OpenCV'],
+    category: 'Computer Vision',
+    accent: '#FF8A3D',
+  },
+  {
+    title: '6-DOF Robot Digital Twin',
+    desc: 'A virtual copy of the Hiwonder ArmPi robot in MATLAB Simscape and Simulink, with PID control tuned in simulation for smooth, accurate motion. Team project presented at Industry Conclave 2026.',
+    tags: ['MATLAB', 'Simulink', 'Simscape', 'PID Control'],
+    category: 'Simulation',
+    accent: '#8B949E',
+    year: '2026',
+    code: 'https://github.com/PaarthSuwi/simulating-and-PID-tuning-6DOF-robot',
   },
   {
     title: 'Human-Motion Controlled Dobot',
@@ -46,7 +73,7 @@ const projects = [
   },
 ];
 
-const categories = ['All', 'Robotics', 'Computer Vision', 'AI / LLM', 'Simulation'];
+const categories = ['All', 'Robotics', 'Computer Vision', 'AI / LLM', 'Automation', 'Simulation'];
 
 export default function Projects() {
   const [ref, inView] = useInView();
@@ -90,7 +117,7 @@ export default function Projects() {
         </div>
 
         {/* Project grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1px', background: '#30363D', borderRadius: '8px', overflow: 'hidden', border: '1px solid #30363D' }}>
+        <div className='proj-grid' style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1px', background: '#30363D', borderRadius: '8px', overflow: 'hidden', border: '1px solid #30363D' }}>
           {filtered.map((proj, i) => (
             <div key={proj.title} style={{
               background: '#161B22', padding: '1.75rem',
@@ -102,7 +129,7 @@ export default function Projects() {
             >
               {/* Top row */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#484F58', padding: '0.15rem 0.5rem', background: '#0D1117', border: '1px solid #21262D', borderRadius: '3px' }}>{proj.year}</span>
+                {proj.year ? <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#484F58', padding: '0.15rem 0.5rem', background: '#0D1117', border: '1px solid #21262D', borderRadius: '3px' }}>{proj.year}</span> : <span />}
                 <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.72rem', color: proj.accent, padding: '0.15rem 0.5rem', background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(0,0,0,0.5)', borderRadius: '3px' }}>{proj.category}</span>
               </div>
 
@@ -115,6 +142,13 @@ export default function Projects() {
                   <span key={tag} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.67rem', padding: '0.15rem 0.45rem', borderRadius: '3px', background: '#0D1117', border: '1px solid #30363D', color: '#484F58' }}>{tag}</span>
                 ))}
               </div>
+              {(proj.code || proj.demo) && (
+                <div style={{ display: 'flex', gap: '1rem', marginTop: '0.9rem' }}>
+                  {[['Code', proj.code], ['Watch demo', proj.demo]].filter(l => l[1]).map(([label, href]) => (
+                    <a key={label} href={href} target='_blank' rel='noreferrer' style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8rem', fontWeight: 500, color: '#4FD1FF' }}>{label} &#8594;</a>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -128,6 +162,7 @@ export default function Projects() {
 
       <style>{`
         @media (max-width: 640px) {
+          .proj-grid { grid-template-columns: 1fr !important; }
           #projects .container > div:nth-child(4) { grid-template-columns: 1fr !important; }
         }
       `}</style>
