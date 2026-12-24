@@ -1,136 +1,154 @@
-import { useRef, useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { motion as Motion } from 'framer-motion';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { projects } from '../../data/portfolioData';
 
-function useInView(threshold = 0.1) {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); obs.disconnect(); } }, { threshold });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [threshold]);
-  return [ref, inView];
-}
+const categories = ['All', 'AI & Agents', 'Robotics & CV', 'CAD & Racing', 'Web & Analytics'];
 
-const projects = [
-  {
-    title: 'Gesture-Controlled Robotic Arm',
-    desc: 'Real-time hand gesture recognition system using MediaPipe to control a 6-DOF robotic arm. Achieves sub-100ms latency for responsive teleoperation.',
-    tags: ['Python', 'MediaPipe', 'ROS2', 'OpenCV', 'Kinematics'],
-    category: 'Robotics',
-    accent: '#4FD1FF',
-    year: '2024',
-  },
-  {
-    title: 'Human-Motion Controlled Dobot',
-    desc: 'Full-body pose estimation mapped to Dobot Magician arm movements using skeletal tracking. Enables intuitive human-robot interaction for assembly tasks.',
-    tags: ['MediaPipe', 'Python', 'Dobot SDK', 'Pose Estimation'],
-    category: 'Computer Vision',
-    accent: '#FF8A3D',
-    year: '2024',
-  },
-  {
-    title: 'CAD Analyzer Agents',
-    desc: 'Multi-agent LLM system that analyzes SolidWorks CAD files, extracts design intent, identifies manufacturing constraints, and generates design reports autonomously.',
-    tags: ['Python', 'LangChain', 'LLM Agents', 'SolidWorks API', 'CrewAI'],
-    category: 'AI / LLM',
-    accent: '#3FB950',
-    year: '2025',
-  },
-  {
-    title: 'Trajectory Optimization 4-DOF',
-    desc: 'MATLAB-based trajectory planning and optimization for a 4-DOF robotic manipulator using inverse kinematics and Simulink simulation environment.',
-    tags: ['MATLAB', 'Simulink', 'Inverse Kinematics', 'Trajectory Planning'],
-    category: 'Simulation',
-    accent: '#8B949E',
-    year: '2023',
-  },
-];
-
-const categories = ['All', 'Robotics', 'Computer Vision', 'AI / LLM', 'Simulation'];
-
-export default function Projects() {
-  const [ref, inView] = useInView();
+export default function Projects({ activeLens, onSelectProject }) {
   const [filter, setFilter] = useState('All');
 
-  const filtered = filter === 'All' ? projects : projects.filter(p => p.category === filter);
+  const counts = useMemo(() => {
+    const map = { All: projects.length };
+    for (const cat of categories.slice(1)) {
+      map[cat] = projects.filter((p) => p.category === cat).length;
+    }
+    return map;
+  }, []);
+
+  const filtered = useMemo(() => {
+    return projects.filter((p) => {
+      const catOk = filter === 'All' || p.category === filter;
+      const lensOk = activeLens === 'all' || p.lenses.includes(activeLens);
+      return catOk && lensOk;
+    });
+  }, [filter, activeLens]);
 
   return (
-    <section id='projects' style={{ background: '#161B22', padding: '5rem 0', borderTop: '1px solid #21262D' }}>
-      <div className='container' ref={ref}>
-        {/* Header */}
-        <div style={{
-          opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(20px)',
-          transition: 'opacity 0.6s ease, transform 0.6s ease',
-          marginBottom: '2.5rem',
-        }}>
-          <div className='section-label'>Projects</div>
-          <h2 className='section-title'>Selected Work</h2>
-          <p style={{ color: '#8B949E', fontSize: '1rem', maxWidth: '480px' }}>
-            Robotics, vision, and intelligent agent systems built from scratch.
-          </p>
+    <section id="projects" style={{ background: '#090E16', borderTop: '1px solid #18212E' }}>
+      <div className="container">
+        <div className="section-label">Selected Work &amp; Active Labs</div>
+        <h2 className="section-title">Projects &amp; Systems Architecture</h2>
+        <p className="section-subtitle">
+          Click any system below to inspect its problem, architecture pipeline, and verification details.
+        </p>
+
+        {/* Category Filter Tabs */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '2rem' }}>
+          {categories.map((cat) => {
+            const active = filter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setFilter(cat)}
+                style={{
+                  background: active ? 'rgba(79,209,255,0.12)' : '#0E141D',
+                  border: `1px solid ${active ? '#4FD1FF' : '#253041'}`,
+                  color: active ? '#4FD1FF' : '#92A1B5',
+                  fontFamily: 'JetBrains Mono, monospace',
+                  fontSize: '0.72rem',
+                  padding: '0.42rem 0.8rem',
+                  borderRadius: '7px',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                {cat} <span style={{ opacity: 0.65 }}>({counts[cat] || 0})</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Filters */}
-        <div style={{
-          display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '2.25rem',
-          opacity: inView ? 1 : 0, transition: 'opacity 0.6s ease 0.1s',
-        }}>
-          {categories.map(cat => (
-            <button key={cat} onClick={() => setFilter(cat)} style={{
-              background: filter === cat ? '#0D1117' : 'transparent',
-              border: '1px solid ' + (filter === cat ? '#4FD1FF' : '#30363D'),
-              color: filter === cat ? '#4FD1FF' : '#8B949E',
-              fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem',
-              padding: '0.3rem 0.75rem', borderRadius: '4px', cursor: 'pointer',
-              transition: 'all 0.15s ease',
-            }}>
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Project grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1px', background: '#30363D', borderRadius: '8px', overflow: 'hidden', border: '1px solid #30363D' }}>
-          {filtered.map((proj, i) => (
-            <div key={proj.title} style={{
-              background: '#161B22', padding: '1.75rem',
-              opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(15px)',
-              transition: 'opacity 0.5s ease ' + (0.15 + i * 0.1) + 's, transform 0.5s ease ' + (0.15 + i * 0.1) + 's, background 0.2s ease',
-            }}
-            onMouseEnter={e => e.currentTarget.style.background = '#1C2128'}
-            onMouseLeave={e => e.currentTarget.style.background = '#161B22'}
+        {/* Cards Grid */}
+        <div
+          className="grid-2-resp"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gap: '1rem',
+          }}
+        >
+          {filtered.map((proj, idx) => (
+            <Motion.article
+              key={proj.id}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.24) }}
+              className="hud-panel"
+              onClick={() => onSelectProject(proj)}
+              style={{
+                padding: '1.5rem',
+                cursor: 'pointer',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '1rem',
+              }}
             >
-              {/* Top row */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#484F58', padding: '0.15rem 0.5rem', background: '#0D1117', border: '1px solid #21262D', borderRadius: '3px' }}>{proj.year}</span>
-                <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.72rem', color: proj.accent, padding: '0.15rem 0.5rem', background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(0,0,0,0.5)', borderRadius: '3px' }}>{proj.category}</span>
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.7rem', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                    <span className="tag">{proj.year}</span>
+                    <span className="tag" style={{ color: proj.accent, borderColor: `${proj.accent}44` }}>
+                      {proj.category}
+                    </span>
+                  </div>
+                  {proj.liveUrl ? (
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.25rem',
+                        fontFamily: 'JetBrains Mono, monospace',
+                        fontSize: '0.68rem',
+                        color: '#3FB950',
+                      }}
+                    >
+                      <span>LIVE</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  ) : (
+                    <ArrowUpRight size={15} color="#58677B" />
+                  )}
+                </div>
+
+                <h3 style={{ fontSize: '1.08rem', fontWeight: 700, color: '#EBF2FA', marginBottom: '0.25rem' }}>{proj.title}</h3>
+                {proj.subtitle && (
+                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.72rem', color: proj.accent, marginBottom: '0.6rem' }}>
+                    {proj.subtitle}
+                  </div>
+                )}
+                <p style={{ fontSize: '0.84rem', color: '#92A1B5', lineHeight: 1.62 }}>{proj.desc}</p>
               </div>
 
-              <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '1rem', fontWeight: 700, color: '#E6EDF3', marginBottom: '0.6rem', lineHeight: 1.3 }}>{proj.title}</h3>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.82rem', color: '#8B949E', lineHeight: 1.65, marginBottom: '1.25rem' }}>{proj.desc}</p>
-
-              {/* Tags */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', borderTop: '1px solid #21262D', paddingTop: '0.875rem' }}>
-                {proj.tags.map(tag => (
-                  <span key={tag} style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.67rem', padding: '0.15rem 0.45rem', borderRadius: '3px', background: '#0D1117', border: '1px solid #30363D', color: '#484F58' }}>{tag}</span>
-                ))}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', borderTop: '1px solid #18212E', paddingTop: '0.85rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                  {proj.tags.slice(0, 4).map((tag) => (
+                    <span key={tag} className="tag" style={{ fontSize: '0.65rem' }}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#4FD1FF' }}>
+                  Inspect →
+                </span>
               </div>
-            </div>
+            </Motion.article>
           ))}
         </div>
 
         {filtered.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '3rem', color: '#484F58', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.8rem' }}>
-            No projects in this category
+          <div className="hud-panel" style={{ textAlign: 'center', padding: '2.5rem', color: '#92A1B5', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.8rem' }}>
+            No projects match both that category and active focus lens. Try switching the lens to &ldquo;All Disciplines&rdquo;.
           </div>
         )}
       </div>
-
-      <style>{`
-        @media (max-width: 640px) {
-          #projects .container > div:nth-child(4) { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </section>
   );
 }

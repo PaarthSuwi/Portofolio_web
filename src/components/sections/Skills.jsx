@@ -1,143 +1,97 @@
-import { useRef, useEffect, useState } from 'react';
+import { useState } from 'react';
+import { motion as Motion } from 'framer-motion';
+import { Search } from 'lucide-react';
+import { skillGroups } from '../../data/portfolioData';
 
-function useInView(threshold = 0.1) {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); obs.disconnect(); } }, { threshold });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [threshold]);
-  return [ref, inView];
-}
-
-const skillGroups = [
-  {
-    category: 'Robotics & Automation',
-    color: '#4FD1FF',
-    skills: ['ROS2', 'FANUC Robotics', 'MELFA', 'Industrial Automation', 'PLC Programming', 'Workcell Integration'],
-  },
-  {
-    category: 'Computer Vision',
-    color: '#FF8A3D',
-    skills: ['OpenCV', 'MediaPipe', 'Gesture Recognition', 'Real-time Detection', 'Depth Sensing', 'Image Processing'],
-  },
-  {
-    category: 'Programming',
-    color: '#3FB950',
-    skills: ['Python', 'C++', 'C', 'MATLAB', 'JavaScript', 'Shell Scripting'],
-  },
-  {
-    category: 'AI & LLM',
-    color: '#8B949E',
-    skills: ['LLM Agents', 'Tool-use Systems', 'CrewAI', 'LangChain', 'Prompt Engineering', 'Autonomous Agents'],
-  },
-  {
-    category: 'Simulation & CAD',
-    color: '#4FD1FF',
-    skills: ['Simulink', 'Gazebo', 'SolidWorks', 'Fusion 360', 'Digital Twins', 'ADAMS'],
-  },
-  {
-    category: 'Tools & Platforms',
-    color: '#FF8A3D',
-    skills: ['Git', 'Linux', 'Docker', 'VS Code', 'Figma', 'Vercel'],
-  },
-];
-
-const certifications = [
-  { name: 'Autodesk Fusion 360', issuer: 'Autodesk' },
-  { name: 'SolidWorks CSWA', issuer: 'Dassault Systems' },
-  { name: 'Figma UI/UX Design', issuer: 'Figma' },
-  { name: 'DSA in C/C++', issuer: 'Coding Ninjas' },
-];
-
-export default function Skills() {
-  const [ref, inView] = useInView();
+export default function Skills({ activeLens }) {
+  const [skillQuery, setSkillQuery] = useState('');
+  const q = skillQuery.trim().toLowerCase();
 
   return (
-    <section id='skills' style={{ background: '#161B22', padding: '5rem 0', borderTop: '1px solid #21262D' }}>
-      <div className='container' ref={ref}>
-        {/* Header */}
-        <div style={{
-          opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(20px)',
-          transition: 'opacity 0.6s ease, transform 0.6s ease',
-          marginBottom: '3rem',
-        }}>
-          <div className='section-label'>Skills</div>
-          <h2 className='section-title'>Technical Stack</h2>
-          <p style={{ color: '#8B949E', fontSize: '1rem', maxWidth: '480px' }}>
-            Tools, languages, and frameworks I use to build intelligent robotic systems.
-          </p>
-        </div>
+    <section id="skills" style={{ background: '#070B11', borderTop: '1px solid #18212E' }}>
+      <div className="container">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
+          <div>
+            <div className="section-label">Technical Stack</div>
+            <h2 className="section-title">Tools, Frameworks &amp; Hardware</h2>
+            <p style={{ color: '#92A1B5', fontSize: '0.96rem', maxWidth: '520px' }}>
+              Verified engineering stack from industrial robots &amp; CAD to LLM pipelines and analytics platforms.
+            </p>
+          </div>
 
-        {/* Skill groups */}
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px',
-          background: '#30363D', border: '1px solid #30363D', borderRadius: '8px', overflow: 'hidden',
-          marginBottom: '3rem',
-        }}>
-          {skillGroups.map((group, gi) => (
-            <div key={gi} style={{
-              background: '#161B22', padding: '1.5rem',
-              opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(15px)',
-              transition: 'opacity 0.5s ease ' + (0.1 + gi * 0.07) + 's, transform 0.5s ease ' + (0.1 + gi * 0.07) + 's, background 0.2s ease',
-            }}
-            onMouseEnter={e => e.currentTarget.style.background = '#1C2128'}
-            onMouseLeave={e => e.currentTarget.style.background = '#161B22'}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: group.color, display: 'inline-block', flexShrink: 0 }} />
-                <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.85rem', fontWeight: 600, color: '#E6EDF3' }}>{group.category}</span>
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                {group.skills.map(skill => (
-                  <span key={skill} style={{
-                    fontFamily: 'JetBrains Mono, monospace', fontSize: '0.7rem',
-                    padding: '0.2rem 0.55rem', borderRadius: '3px',
-                    background: '#0D1117', border: '1px solid #30363D',
-                    color: '#8B949E',
-                    transition: 'color 0.2s ease, border-color 0.2s ease',
-                  }}>
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Certifications */}
-        <div style={{
-          opacity: inView ? 1 : 0, transition: 'opacity 0.6s ease 0.4s',
-        }}>
-          <h3 style={{
-            fontFamily: 'Space Grotesk, sans-serif', fontSize: '0.8rem', fontWeight: 500,
-            color: '#484F58', letterSpacing: '0.1em', textTransform: 'uppercase',
-            marginBottom: '1rem',
-          }}>Certifications</h3>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-            {certifications.map((cert, i) => (
-              <div key={i} style={{
-                display: 'flex', alignItems: 'center', gap: '0.6rem',
-                background: '#0D1117', border: '1px solid #30363D', borderRadius: '6px',
-                padding: '0.5rem 0.875rem',
-              }}>
-                <span style={{ color: '#3FB950', fontSize: '0.75rem' }}>&#10003;</span>
-                <div>
-                  <div style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.8rem', color: '#E6EDF3', fontWeight: 500 }}>{cert.name}</div>
-                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#484F58' }}>{cert.issuer}</div>
-                </div>
-              </div>
-            ))}
+          {/* Interactive Skill Filter */}
+          <div style={{ position: 'relative', minWidth: '240px' }}>
+            <Search size={14} color="#58677B" style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)' }} />
+            <input
+              type="text"
+              value={skillQuery}
+              onChange={(e) => setSkillQuery(e.target.value)}
+              placeholder="Filter skills (e.g. YOLOv8, ROS2, SQL)..."
+              aria-label="Filter technical skills"
+              style={{
+                width: '100%',
+                padding: '0.52rem 0.85rem 0.52rem 2.1rem',
+                borderRadius: '8px',
+                background: '#0E141D',
+                border: '1px solid #253041',
+                color: '#EBF2FA',
+                fontFamily: 'JetBrains Mono, monospace',
+                fontSize: '0.74rem',
+                outline: 'none',
+              }}
+            />
           </div>
         </div>
-      </div>
 
-      <style>{`
-        @media (max-width: 768px) {
-          #skills .container > div:nth-child(2) { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
+        <div
+          className="grid-3-resp"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: '1rem',
+          }}
+        >
+          {skillGroups.map((group, idx) => {
+            const lensMatch = activeLens === 'all' || group.lenses.includes(activeLens);
+            return (
+              <Motion.div
+                key={group.category}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: lensMatch ? 1 : 0.44, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className="hud-panel"
+                style={{
+                  padding: '1.4rem',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.9rem' }}>
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: group.color, display: 'inline-block' }} />
+                  <h3 style={{ fontSize: '0.92rem', fontWeight: 600, color: '#EBF2FA' }}>{group.category}</h3>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                  {group.skills.map((skill) => {
+                    const hit = q && skill.toLowerCase().includes(q);
+                    return (
+                      <span
+                        key={skill}
+                        className="tag"
+                        style={{
+                          color: hit ? group.color : q ? '#485566' : '#92A1B5',
+                          borderColor: hit ? group.color : '#253041',
+                          background: hit ? `${group.color}18` : undefined,
+                        }}
+                      >
+                        {skill}
+                      </span>
+                    );
+                  })}
+                </div>
+              </Motion.div>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }
