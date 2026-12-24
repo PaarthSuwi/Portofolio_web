@@ -112,18 +112,44 @@ export default function ProjectModal({ project, onClose }) {
               </span>
             ))}
           </div>
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary"
-              style={{ padding: '0.5rem 0.95rem', fontSize: '0.8rem' }}
-            >
-              <span>Open Live</span>
-              <ExternalLink size={14} />
-            </a>
-          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+            {project.codeUrl && (
+              <a
+                href={project.codeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary"
+                style={{ padding: '0.5rem 0.9rem', fontSize: '0.8rem' }}
+              >
+                <span>GitHub Code</span>
+                <ExternalLink size={14} />
+              </a>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary"
+                style={{ padding: '0.5rem 0.9rem', fontSize: '0.8rem', borderColor: 'rgba(255,138,61,0.45)', color: '#FF8A3D' }}
+              >
+                <span>Watch Demo</span>
+                <ExternalLink size={14} />
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
+                style={{ padding: '0.5rem 0.95rem', fontSize: '0.8rem' }}
+              >
+                <span>Open Live</span>
+                <ExternalLink size={14} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>

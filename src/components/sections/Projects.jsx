@@ -135,9 +135,33 @@ export default function Projects({ activeLens, onSelectProject }) {
                     </span>
                   ))}
                 </div>
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#4FD1FF' }}>
-                  Inspect →
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  {proj.codeUrl && (
+                    <a
+                      href={proj.codeUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#92A1B5' }}
+                    >
+                      Code ↗
+                    </a>
+                  )}
+                  {proj.demoUrl && (
+                    <a
+                      href={proj.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#FF8A3D' }}
+                    >
+                      Demo ↗
+                    </a>
+                  )}
+                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#4FD1FF' }}>
+                    Inspect →
+                  </span>
+                </div>
               </div>
             </Motion.article>
           ))}
