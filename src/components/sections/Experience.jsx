@@ -57,19 +57,19 @@ const experiences = [
     tags: ['Team Leadership', 'SolidWorks', 'Fusion 360', 'ADAMS', 'Vehicle Dynamics'],
   },
   {
-    role: 'Freelance Engineer',
+    role: 'Freelancer',
     company: 'Independent',
     division: 'Remote',
-    period: 'Jun 2018 — Sep 2024',
+    period: 'Jun 2021 — Sep 2023',
     type: 'Freelance',
     accent: '#3FB950',
     points: [
-      'Delivered automation and robotics solutions for small-scale clients',
-      'Built computer vision applications using OpenCV and MediaPipe',
-      'Developed custom ROS2 packages for motion control and perception',
-      'Designed and prototyped mechanical systems using CAD tools',
+      'Built and maintained websites for clients and small businesses',
+      'Planned projects and advised clients on how to get things done',
+      'Designed posters, banners and T-shirt prints',
+      'Made CAD models of products for 3D printing',
     ],
-    tags: ['ROS2', 'OpenCV', 'Python', 'CAD', 'MediaPipe'],
+    tags: ['Web Development', 'Consulting', 'Design', 'CAD', '3D Printing'],
   },
 ];
 
