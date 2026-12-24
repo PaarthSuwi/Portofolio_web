@@ -45,10 +45,10 @@ const skillGroups = [
 ];
 
 const certifications = [
-  { name: 'Autodesk Fusion 360', issuer: 'Autodesk' },
+  { name: 'Fusion 360', issuer: 'Udemy' },
   { name: 'SolidWorks CSWA', issuer: 'Dassault Systems' },
-  { name: 'Figma UI/UX Design', issuer: 'Figma' },
-  { name: 'DSA in C/C++', issuer: 'Coding Ninjas' },
+  { name: 'Figma UI/UX Design', issuer: 'Udemy' },
+  { name: 'DSA in C/C++', issuer: 'Udemy' },
 ];
 
 export default function Skills() {

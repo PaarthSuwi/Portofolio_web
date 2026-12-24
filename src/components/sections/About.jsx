@@ -42,9 +42,9 @@ export default function About() {
           <div className='section-label'>About</div>
           <h2 className='section-title'>Who I am</h2>
           <p style={{ color: '#8B949E', fontSize: '1rem', maxWidth: '600px', lineHeight: 1.7 }}>
-            B.Tech Robotics &amp; Automation student at Symbiosis Institute of Technology, Pune.
-            Currently a Graduate Trainee Engineer at Bajaj Auto Ltd., working in the Manufacturing &amp; Automation Technology division.
-            Former Formula Student Team Captain leading Wrench Wielders Racing.
+            B.Tech Robotics &amp; Automation graduate (2026) from Symbiosis Institute of Technology, Pune.
+            At Bajaj Auto I worked on AI tools that check CAD drawings and schematics, industrial robots and digital twins.
+            Now a Business Analyst at Aristok Technologies, and former captain of the Wrench Wielders Racing Formula Student team.
           </p>
         </div>
 

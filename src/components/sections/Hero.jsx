@@ -68,7 +68,7 @@ export default function Hero() {
           transition: 'opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s',
         }}>
           <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 'clamp(0.9rem, 2vw, 1.05rem)', color: '#8B949E', fontWeight: 400 }}>
-            Robotics &amp; Automation Engineer
+            AI &amp; Automation Engineer
           </span>
           <span style={{ color: '#30363D' }}>—</span>
           <span style={{
@@ -90,7 +90,7 @@ export default function Hero() {
           transition: 'opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s',
         }}>
           Building intelligent systems that connect software, perception, and real-world automation.
-          Currently at <span style={{ color: '#E6EDF3', fontWeight: 500 }}>Bajaj Auto Ltd.</span> — M&amp;AT Division.
+          Previously at <span style={{ color: '#E6EDF3', fontWeight: 500 }}>Bajaj Auto Ltd.</span>, building AI tools for engineers.
         </p>
 
         {/* CTAs */}

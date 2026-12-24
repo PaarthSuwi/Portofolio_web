@@ -13,19 +13,33 @@ function useInView(threshold = 0.1) {
 
 const experiences = [
   {
+    role: 'Business Analyst',
+    company: 'Aristok Technologies',
+    division: 'Pune',
+    period: 'Sep 2026 — Present',
+    type: 'Full-time',
+    accent: '#B392F0',
+    points: [
+      'Track Meta and Google Ads performance across CTR, CVR, ROAS and CPA',
+      'Work on campaigns for Amazon, Nykaa, Blinkit and Flipkart',
+      'Built Insight Bot with Node.js, SheetJS and Tesseract.js to pull insights from report files',
+    ],
+    tags: ['Node.js', 'OCR', 'Google Ads', 'Meta Ads', 'Analytics'],
+  },
+  {
     role: 'Graduate Trainee Engineer',
     company: 'Bajaj Auto Ltd.',
     division: 'M&AT Division',
-    period: 'Jan 2026 — Present',
-    type: 'Full-time',
+    period: 'Jan 2026 — Jul 2026',
+    type: 'Trainee',
     accent: '#4FD1FF',
     points: [
-      'Programming and integrating FANUC and MELFA industrial robots',
-      'Building LLM-powered agents for CAD analysis and automation workflows',
-      'Developing digital twin simulations for manufacturing process optimization',
-      'Collaborating with cross-functional teams on production line automation',
+      'Worked on an AI CAD Analyzer and Schematic Checker using OCR, LLM workflows and graph topology',
+      'Computer vision and OCR work in Python',
+      'Worked with FANUC and Mitsubishi (MELFA) SCARA robots',
+      'Built digital twins of robotic workcells in Visual Components',
     ],
-    tags: ['FANUC', 'MELFA', 'LLM Agents', 'Digital Twins', 'PLC'],
+    tags: ['Python', 'LLM', 'OCR', 'FANUC', 'MELFA', 'Digital Twins'],
   },
   {
     role: 'Formula Student Team Captain',
@@ -61,7 +75,7 @@ const experiences = [
 
 export default function Experience() {
   const [ref, inView] = useInView();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(1);
 
   const exp = experiences[active];
 
@@ -139,7 +153,7 @@ export default function Experience() {
         @media (max-width: 640px) {
           #experience .container > div:last-child { grid-template-columns: 1fr !important; }
           #experience .container > div:last-child > div:first-child { display: flex !important; overflow-x: auto; border-right: none !important; border-bottom: 1px solid #30363D; }
-          #experience .container > div:last-child > div:first-child > button { flex-shrink: 0; border-left: none !important; border-bottom: 2px solid transparent; }
+          #experience .container > div:last-child > div:first-child > button { flex-shrink: 0; width: auto !important; border-left: none !important; border-bottom: 2px solid transparent; }
         }
       `}</style>
     </section>
