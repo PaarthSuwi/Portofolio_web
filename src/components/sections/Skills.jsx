@@ -26,7 +26,7 @@ export default function Skills({ activeLens }) {
               type="text"
               value={skillQuery}
               onChange={(e) => setSkillQuery(e.target.value)}
-              placeholder="Filter skills (e.g. YOLOv8, ROS2, SQL)..."
+              placeholder="Filter skills (e.g. OpenCV, ROS2, SQL)..."
               aria-label="Filter technical skills"
               style={{
                 width: '100%',
