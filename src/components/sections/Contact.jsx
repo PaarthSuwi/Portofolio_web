@@ -92,7 +92,7 @@ export default function Contact() {
             Paarth Srivastava &mdash; Pune, India
           </span>
           <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.68rem', color: '#484F58' }}>
-            &copy; 2025
+            &copy; 2026
           </span>
         </div>
       </div>
