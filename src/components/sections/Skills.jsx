@@ -46,7 +46,7 @@ const skillGroups = [
 
 const certifications = [
   { name: 'Fusion 360', issuer: 'Udemy' },
-  { name: 'SolidWorks CSWA', issuer: 'Dassault Systems' },
+  { name: 'Complete SolidWorks Course', issuer: 'Udemy' },
   { name: 'Figma UI/UX Design', issuer: 'Udemy' },
   { name: 'DSA in C/C++', issuer: 'Udemy' },
 ];
