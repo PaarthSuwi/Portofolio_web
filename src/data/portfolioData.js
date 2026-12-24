@@ -14,7 +14,7 @@ export const profile = {
   specializations: [
     'Applied AI & LLM Agents',
     'Industrial Robotics & ROS2',
-    'Computer Vision & Edge AI',
+    'Computer Vision',
     'Full-Stack & Analytics Systems',
   ],
   lenses: [
@@ -46,8 +46,8 @@ export const expertise = [
     lenses: ['all', 'robotics'],
   },
   {
-    label: 'Computer Vision & Edge Inference',
-    desc: 'OpenCV, YOLOv8/TensorRT on Jetson Nano, MediaPipe hand/pose tracking with debounced control.',
+    label: 'Computer Vision',
+    desc: 'OpenCV object detection, OCR, and MediaPipe hand/pose tracking with debounced control.',
     accent: '#FF8A3D',
     lenses: ['all', 'robotics', 'ai'],
   },
@@ -330,7 +330,7 @@ export const skillGroups = [
     category: 'Computer Vision',
     color: '#FF8A3D',
     lenses: ['all', 'robotics', 'ai'],
-    skills: ['OpenCV', 'YOLO / YOLOv8', 'TensorRT', 'MediaPipe', 'Object Detection', 'Gesture Recognition', 'Visual Inspection'],
+    skills: ['OpenCV', 'YOLO', 'MediaPipe', 'Object Detection', 'Gesture Recognition', 'Visual Inspection'],
   },
   {
     category: 'Programming & Web Stack',
@@ -342,7 +342,7 @@ export const skillGroups = [
     category: 'Embedded & Control Systems',
     color: '#A78BFA',
     lenses: ['all', 'robotics'],
-    skills: ['Jetson Nano', 'Arduino-Class Boards', 'Embedded Digital I/O', 'Sensor Integration', 'PID Control', 'Kinematics', 'Trajectory Tracking', 'Linux'],
+    skills: ['Arduino-Class Boards', 'Embedded Digital I/O', 'Sensor Integration', 'PID Control', 'Kinematics', 'Trajectory Tracking', 'Linux'],
   },
   {
     category: 'CAD, Simulation & Analytics',
